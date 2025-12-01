@@ -2,19 +2,21 @@
   "name": "pathfinder",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",  
+  "main": "index.js",
   "scripts": {
     "build": "tsc",
     "start": "node dist/cli.js",
-    "dev": "ts-node src/cli.ts"
+    "dev": "ts-node src/cli.ts",
+    "format": "prettier --write \"src/**/*.{ts,js,json}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,js,json}\""
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "@types/node": "^20.19.25",
+    "prettier": "^3.7.3",
     "ts-node": "^10.9.1",
     "typescript": "^5.0.0"
-  },
-  "dependencies": {}
+  }
 }

@@ -4,3 +4,8 @@ export interface PathResult {
 }
 
 export type MapGrid = string[][];
+
+export interface Position {
+  row: number;
+  col: number;
+}

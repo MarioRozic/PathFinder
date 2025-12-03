@@ -7,7 +7,7 @@ export class PathFinder {
   static processMap(input: string[][]): PathResult {
     // parse map grid
     const grid = MapParser.parse(input);
-    console.log(grid);
+    // console.log(grid);
 
     // validate map grid
     try {

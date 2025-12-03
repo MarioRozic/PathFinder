@@ -49,10 +49,19 @@ export const exampleMaps: MapGrid[] = [
   ]),
 
   // 5. Keep direction, even in a compact space
-  stringArrayToMap([' +-L-+', ' |  +A-+', '@B+ ++ H', ' ++    x']),
+  stringArrayToMap([
+    ' +-L-+',
+    ' |  +A-+',
+    '@B+ ++ H',
+    ' ++    x',
+  ]),
 
   // 6. Ignore stuff after end of path
-  stringArrayToMap(['  @-A--+', '       |', '       +-B--x-C--D']),
+  stringArrayToMap([
+    '  @-A--+', 
+    '       |', 
+    '       +-B--x-C--D',
+  ]),
 
   // 7. Missing start character (INVALID)
   stringArrayToMap([
@@ -91,11 +100,22 @@ export const exampleMaps: MapGrid[] = [
   ]),
 
   // 11. Broken path (INVALID)
-  stringArrayToMap(['   @--A-+', '        |', '        ', '        B-x']),
+  stringArrayToMap([
+    '   @--A-+', 
+    '        |', 
+    '        ', 
+    '        B-x',
+  ]),
 
   // 12. Multiple starting paths (INVALID) - @ has 2 connections (up and right)
-  stringArrayToMap(['     A', '     |', '  @--+--B-x']),
+  stringArrayToMap([
+    '     A', 
+    '     |', 
+    '  @--+--B-x',
+  ]),
 
   // 13. Fake turn (INVALID)
-  stringArrayToMap(['  @-A-+-B-x']),
+  stringArrayToMap([
+    '  @-A-+-B-x',
+  ]),
 ];

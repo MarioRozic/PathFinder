@@ -24,10 +24,8 @@ export class MapValidator {
     this.validateCharacters(grid);
     this.validateStart(grid);
     this.validateEnd(grid);
-    // this.validateNoForks(grid);
-    // this.validateNoBrokenPaths(grid);
-    // this.validateNoMultipleStartingPaths(grid);
-    // this.validateNoFakeTurns(grid);
+    this.validateNoFakeTurns(grid);
+    this.validateNoForks(grid);
   }
 
   // vaalidates that all characters are valid
@@ -84,6 +82,30 @@ export class MapValidator {
         }
       }
     }
+  }
+
+  // Validates that there are no forks in the path
+  // A fork is when a path character (excluding letters) has more than 2 connections
+  // Letters can have more connections as they can be on corners
+  private static validateNoForks(grid: MapGrid): void {
+    for (let row = 0; row < grid.length; row++) {
+      for (let col = 0; col < grid[row].length; col++) {
+        const char = grid[row][col];
+        // Skip letters and start/end markers - they can have multiple connections
+        if (char === '|' || char === '-' || char === '+') {
+          const connections = this.countConnections(grid, { row, col });
+          if (connections > 2) {
+            throw new MapValidationError('Fork in path detected');
+          }
+        }
+      }
+    }
+  }
+
+  // Counts the number of path connections at a position
+  private static countConnections(grid: MapGrid, position: Position): number {
+    const neighbors = this.getPathNeighbors(grid, position);
+    return neighbors.length;
   }
 
   // Gets all path neighbors of a position

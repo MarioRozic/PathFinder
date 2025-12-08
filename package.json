@@ -18,5 +18,9 @@
     "prettier": "^3.7.3",
     "ts-node": "^10.9.1",
     "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "ora": "^5.4.1"
   }
 }

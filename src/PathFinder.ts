@@ -30,13 +30,13 @@ export class PathFinder {
     }
     const startPosition = startPositions[0];
 
-    console.log('startPosition', startPosition);
+    // console.log('startPosition', startPosition);
 
     // Follow the path
     const pathFinder = new FollowPath(grid, startPosition);
     const pathResult = pathFinder.findPath();
 
-    console.log(pathResult);
+    // console.log(pathResult);
     return {
       letters: pathResult.letters,
       path: pathResult.path,

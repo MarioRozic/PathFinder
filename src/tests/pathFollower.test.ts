@@ -10,11 +10,11 @@ describe('PathFinder - Acceptance Tests', () => {
       expect(result.path).toBe('@---A---+|C|+---+|+-B-x');
     });
 
-    // test('Go straight through intersections', () => {
-    //   const result = PathFinder.processMap(exampleMaps[1]);
-    //   expect(result.letters).toBe('ABCD');
-    //   expect(result.path).toBe('@|A+---B--+|+--C-+|-||+---D--+|x');
-    // });
+    test('Go straight through intersections', () => {
+      const result = PathFinder.processMap(exampleMaps[1]);
+      expect(result.letters).toBe('ABCD');
+      expect(result.path).toBe('@|A+---B--+|+--C-+|-||+---D--+|x');
+    });
 
     test('Letters may be found on turns', () => {
       const result = PathFinder.processMap(exampleMaps[2]);

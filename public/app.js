@@ -60,13 +60,16 @@ async function loadMap(mapId) {
           'Map loaded successfully - Ready to follow path!',
           'success'
         );
+        updateLettersDisplay(result.letters || '');
       } else {
         currentResult = null;
         updateStatus(`Error: ${result.error}`, 'error');
+        updateLettersDisplay('');
       }
     } catch (error) {
       currentResult = null;
       updateStatus('Map is invalid', 'error');
+      updateLettersDisplay('');
     }
   } catch (error) {
     console.error('Error loading map:', error);
@@ -171,6 +174,10 @@ async function followPath() {
     cell.classList.remove('visited', 'current');
   });
 
+  // Reset letters display to empty for animation
+  updateLettersDisplay('');
+  let collectedLetters = '';
+
   // Find start position
   let startRow = -1;
   let startCol = -1;
@@ -201,6 +208,13 @@ async function followPath() {
     const cell = cellMap.get(`${pos.row},${pos.col}`);
 
     if (cell) {
+      // Check if current cell is a letter
+      const cellChar = map[pos.row][pos.col];
+      if (/[A-Z]/.test(cellChar)) {
+        collectedLetters += cellChar;
+        updateLettersDisplay(collectedLetters);
+      }
+
       // Mark as current
       cell.classList.add('current');
 
@@ -216,7 +230,10 @@ async function followPath() {
 
   // Finalize
   setTimeout(() => {
-    updateStatus('Path followed successfully!', 'success');
+    updateStatus(
+      `Path followed successfully! Collected letters: ${collectedLetters || '(none)'}`,
+      'success'
+    );
     isAnimating = false;
     document.getElementById('playBtn').disabled = false;
   }, 200);
@@ -295,9 +312,17 @@ function followPathOnMap(startRow, startCol, map) {
       break;
     }
 
-    if (!nextChar || nextChar === ' ' || !isValidChar(nextChar, direction)) {
-      const currentChar = getChar(currentRow, currentCol);
+    // Check if we're at an intersection (| crossing - or - crossing |)
+    const currentChar = getChar(currentRow, currentCol);
+    const isIntersection =
+      (currentChar === '|' || currentChar === '-') &&
+      (nextChar === '|' || nextChar === '-' || nextChar === '+');
 
+    if (
+      !nextChar ||
+      nextChar === ' ' ||
+      (!isValidChar(nextChar, direction) && !isIntersection)
+    ) {
       if (currentChar === '+' || /[A-Z]/.test(currentChar)) {
         const opposite = {
           up: 'down',
@@ -335,7 +360,8 @@ function followPathOnMap(startRow, startCol, map) {
       currentCol = nextCol;
       positions.push({ row: currentRow, col: currentCol });
 
-      if (nextChar === '+') {
+      // Handle turns and intersections at +, |, or -
+      if (nextChar === '+' || nextChar === '|' || nextChar === '-') {
         const straightRow =
           currentRow + (direction === 'up' ? -1 : direction === 'down' ? 1 : 0);
         const straightCol =
@@ -343,7 +369,20 @@ function followPathOnMap(startRow, startCol, map) {
           (direction === 'left' ? -1 : direction === 'right' ? 1 : 0);
         const straightChar = getChar(straightRow, straightCol);
 
-        if (!isValidChar(straightChar, direction)) {
+        // For | and -, allow continuing through intersections
+        const canContinueThroughIntersection =
+          (nextChar === '|' || nextChar === '-') &&
+          straightChar &&
+          straightChar !== ' ' &&
+          (isValidChar(straightChar, direction) ||
+            straightChar === '-' ||
+            straightChar === '|' ||
+            straightChar === '+');
+
+        if (
+          !isValidChar(straightChar, direction) &&
+          !canContinueThroughIntersection
+        ) {
           const opposite = {
             up: 'down',
             down: 'up',
@@ -411,6 +450,13 @@ function resetPath() {
     });
   }
 
+  // Restore original letters from result
+  if (currentResult && currentResult.letters) {
+    updateLettersDisplay(currentResult.letters);
+  } else {
+    updateLettersDisplay('');
+  }
+
   updateStatus('Ready', '');
 }
 
@@ -419,6 +465,19 @@ function updateStatus(message, type) {
   if (statusDisplay) {
     statusDisplay.textContent = message;
     statusDisplay.className = `status-display ${type}`;
+  }
+}
+
+function updateLettersDisplay(letters) {
+  const lettersCollected = document.getElementById('lettersCollected');
+  if (lettersCollected) {
+    if (!letters || letters.length === 0) {
+      lettersCollected.textContent = '-';
+      lettersCollected.classList.add('empty');
+    } else {
+      lettersCollected.textContent = letters;
+      lettersCollected.classList.remove('empty');
+    }
   }
 }
 
@@ -525,6 +584,7 @@ async function loadCustomMap() {
       'Custom map loaded successfully - Ready to follow path!',
       'success'
     );
+    updateLettersDisplay(result.letters || '');
   } catch (error) {
     console.error('Error processing custom map:', error);
     updateCustomMapStatus(

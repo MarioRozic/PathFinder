@@ -179,6 +179,42 @@ button:hover:not(:disabled) {
   color: #0c5460;
 }
 
+/* Letters display */
+.letters-display {
+  padding: 20px;
+  background: #fff3cd;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+  border: 2px solid #ffc107;
+  box-shadow: 0 2px 8px rgba(255, 193, 7, 0.2);
+}
+
+.letters-label {
+  font-weight: bold;
+  color: #856404;
+  font-size: 1.1rem;
+  margin-right: 10px;
+}
+
+.letters-collected {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ff6b6b;
+  letter-spacing: 4px;
+  font-family: 'Courier New', monospace;
+  background: white;
+  padding: 8px 20px;
+  border-radius: 4px;
+  display: inline-block;
+  min-width: 100px;
+  border: 1px solid #ffc107;
+}
+
+.letters-collected.empty {
+  color: #adb5bd;
+}
+
 /* Custom map editor */
 .custom-map-section {
   display: grid;

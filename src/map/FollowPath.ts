@@ -39,7 +39,8 @@ export class FollowPath {
       );
 
       // If we're at a + or letter, update direction first
-      if (currentChar === '+' || this.isLetter(currentChar)) {
+      // Also check | and - in case they act as intersections
+      if (currentChar === '+' || this.isLetter(currentChar) || currentChar === '|' || currentChar === '-') {
         this.updateDirection();
       }
 
@@ -59,10 +60,14 @@ export class FollowPath {
       }
 
       // Check if the path is broken (empty or invalid character)
+      // Special case: allow going through intersections (| crossing - or - crossing |)
+      const isIntersection = (currentChar === '|' || currentChar === '-') && 
+                            (nextChar === '|' || nextChar === '-' || nextChar === '+');
+      
       if (
         !nextChar ||
         nextChar === ' ' ||
-        !this.isValidPathCharacter(nextChar, this.currentDirection!)
+        (!this.isValidPathCharacter(nextChar, this.currentDirection!) && !isIntersection)
       ) {
         // Try to find a new direction (might be at a turn)
         const newDirection = this.findNewDirection();
@@ -75,14 +80,17 @@ export class FollowPath {
       }
 
       // Check if we're going in circles (infinite loop protection)
-      // Allow revisiting + (turns) and letters (they can be on corners)
+      // Allow revisiting + (turns), letters (they can be on corners), and | or - (intersections)
       const nextKey = this.positionKey(nextPosition);
-      if (
-        this.visitedPositions.has(nextKey) &&
-        nextChar !== '+' &&
-        !this.isLetter(nextChar) &&
-        currentChar !== '+'
-      ) {
+      const isAllowedRevisit = nextChar === '+' || 
+                               this.isLetter(nextChar) || 
+                               nextChar === '|' || 
+                               nextChar === '-' ||
+                               currentChar === '+' ||
+                               currentChar === '|' ||
+                               currentChar === '-';
+      
+      if (this.visitedPositions.has(nextKey) && !isAllowedRevisit) {
         throw new Error('Broken path: circular path detected');
       }
 
@@ -222,7 +230,7 @@ export class FollowPath {
     return null;
   }
 
-  // Updates the direction when encountering a turn (+)
+  // Updates the direction when encountering a turn (+) or intersection
   private updateDirection(): void {
     const char = MapParser.getCharacterAt(this.grid, this.currentPosition);
 
@@ -241,6 +249,25 @@ export class FollowPath {
       if (newDirection) {
         this.currentDirection = newDirection;
       }
+    } else if (char === '|' || char === '-') {
+      // | and - can act as intersections
+      // First try to continue straight through the intersection
+      const nextPos = this.getNextPosition();
+      if (nextPos && this.currentDirection) {
+        const nextChar = MapParser.getCharacterAt(this.grid, nextPos);
+        // Check if next character exists and is part of the path
+        if (nextChar && nextChar !== ' ') {
+          // Allow continuing through intersection even if character type doesn't match direction
+          // This handles cases where | crosses - or vice versa
+          if (this.isValidPathCharacter(nextChar, this.currentDirection) || 
+              nextChar === '-' || nextChar === '|' || nextChar === '+') {
+            // Can continue straight through the intersection
+            return;
+          }
+        }
+      }
+      // Can't continue straight, might not need to turn at all if it's just a straight path
+      // Only change direction if current path is blocked
     } else if (this.isLetter(char)) {
       // Letters can be on turns, so we might need to change direction
       // Check if we can continue in current direction

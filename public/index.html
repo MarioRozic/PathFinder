@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Path Follower</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Path Follower</h1>
+
+      <div class="tabs">
+        <button id="viewTab" class="tab-btn active">View Maps</button>
+        <button id="createTab" class="tab-btn">Create Custom Map</button>
+      </div>
+
+      <div id="viewPanel" class="tab-panel active">
+        <div class="controls">
+          <select id="mapSelect">
+            <option value="">Select a map...</option>
+          </select>
+          <button id="playBtn" disabled>Follow Path</button>
+          <button id="resetBtn" disabled>Reset</button>
+          <button id="copyMapBtn" disabled class="btn btn-secondary">
+            Customize Map
+          </button>
+        </div>
+
+        <div id="statusDisplay" class="status-display">Ready</div>
+
+        <div id="mapGrid" class="map-grid"></div>
+      </div>
+
+      <div id="createPanel" class="tab-panel">
+        <div class="custom-map-section">
+          <div class="custom-map-editor">
+            <h3>Create Your Custom Map</h3>
+            <p class="editor-help">
+              Enter your map below. Each line is a row. Use @ for start, x for
+              end, | - + for paths, and A-Z for letters.
+            </p>
+            <textarea
+              id="customMapInput"
+              class="map-textarea"
+              placeholder="Example:&#10;  @---A---+&#10;          |&#10;  x-B-+   C&#10;      |   |&#10;      +---+"
+            ></textarea>
+            <div class="editor-controls">
+              <button id="loadCustomBtn" class="btn btn-primary">
+                Load & Test Map
+              </button>
+              <button id="clearCustomBtn" class="btn btn-secondary">
+                Clear
+              </button>
+              <button id="exampleCustomBtn" class="btn btn-secondary">
+                Load Example
+              </button>
+            </div>
+          </div>
+
+          <div class="custom-map-preview">
+            <h3>Map Preview</h3>
+            <div id="customMapPreview" class="map-grid"></div>
+            <div id="customMapStatus" class="status-display">
+              Enter map above and click 'Load & Test Map'
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
